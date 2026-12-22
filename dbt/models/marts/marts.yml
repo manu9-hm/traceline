@@ -1,0 +1,39 @@
+version: 2
+models:
+  - name: fct_units
+    description: One row per device with its final status.
+    columns:
+      - name: serial_number
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: [passed, failed, incomplete]}}
+  - name: fct_unit_components
+    description: Which component lot went into which device.
+    columns:
+      - name: serial_number
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('fct_units'), field: serial_number}}
+      - name: lot_number
+        data_tests: [not_null]
+  - name: mart_daily_quality
+    description: Units built and first-pass yield per line per day.
+    columns:
+      - name: production_date
+        data_tests: [not_null]
+  - name: mart_lot_risk
+    description: Failure rate of each component lot against the other lots of that part.
+    columns:
+      - name: lot_number
+        data_tests: [unique, not_null]
+  - name: mart_station_drift
+    description: Each station's daily average against the other stations.
+    columns:
+      - name: station_id
+        data_tests: [not_null]
+  - name: mart_station_downtime
+    description: Minutes lost per station per shift.
+    columns:
+      - name: station_id
+        data_tests: [not_null]

@@ -1,0 +1,23 @@
+name: traceline
+version: "1.0.0"
+profile: traceline
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+
+vars:
+  plant_timezone: Asia/Kolkata
+  shift_start: "06:00"
+  shift_end: "22:00"
+  lot_min_units: 100      # smaller lots are not judged
+  lot_z_threshold: 5      # how far a lot must sit from its peers to be flagged
+  station_z_threshold: 3  # per day; two days in a row are needed
+
+models:
+  traceline:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

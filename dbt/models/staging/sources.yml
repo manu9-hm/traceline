@@ -1,0 +1,6 @@
+version: 2
+sources:
+  - name: raw
+    tables: [{name: units}, {name: component_usage}, {name: test_results}, {name: machine_events}]
+  - name: ref
+    tables: [{name: products}, {name: stations}, {name: tests}]
