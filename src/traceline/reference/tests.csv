@@ -1,0 +1,7 @@
+test_name,unit,lower_limit,upper_limit,plausible_min,plausible_max,component
+spo2_error,percent,-2,2,-20,20,spo2_sensor
+battery_runtime,minutes,240,420,0,1000,battery
+display_brightness,cd/m2,350,650,0,2000,display
+boot_time,seconds,5,30,0,300,mainboard
+leakage_current,microamp,0,100,0,1000,
+alarm_volume,decibel,60,85,0,140,
